@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 import WeatherInfo from './WeatherInfo';
+import { from } from 'rxjs';
 
 function App() {
 
@@ -22,23 +23,30 @@ function App() {
 
     const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(cityName)}&appid=${apiKey}&units=metric`;
 
-    fetch(url)
+    
+    // Request weather data from OpenWeatherMap
+    const weatherRequest = fetch(url)
       .then(response => {
-
         if (!response.ok) {
           throw new Error('API Error: ' + response.status);
         }
-
         return response.json();
-      })
-      .then(data => {
+      });
+
+    // Convert the Promise into an RxJS Observable
+    const weatherObservable = from(weatherRequest);
+
+    // Subscribe to receive the weather information
+    weatherObservable.subscribe({
+      next: data => {
         setWeather(data);
         setError('');
-      })
-      .catch(err => {
+      },
+      error: err => {
         setWeather(null);
         setError(err.message);
-      });
+      }
+    });
   }
 
   // Load Toronto weather when the application starts
