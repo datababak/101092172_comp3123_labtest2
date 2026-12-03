@@ -108,6 +108,12 @@ The Postman screenshot shows a successful GET request to OpenWeatherMap with a 2
 
 ![Postman Response](screenshots/05-postman-toronto.png)
 
+### 4. Invalid Entry
+
+The deployed application returns Error if the city doesn't exist
+
+![SkyView Toronto](screenshots/07-Invalid.png)
+
 ## Live Application
 
 https://101092172-comp3123-labtest2.vercel.app
