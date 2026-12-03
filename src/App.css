@@ -1,47 +1,190 @@
+
+/* SkyView Weather App */
+
 .weather-container {
-  max-width: 450px;
-  margin: 60px auto;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 15px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 15px 45px rgba(22, 79, 122, 0.25);
   text-align: center;
-  font-family: Arial, sans-serif;
+  color: #183d60;
+}
+
+/* Decorative cloud */
+.weather-container::before {
+  content: "☁";
+  position: absolute;
+  top: -80px;
+  right: -10px;
+  font-size: 220px;
+  color: #c0e5ff;
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .weather-container h1 {
-  color: #2463a5;
+  position: relative;
+  font-size: 44px;
+  margin: 0 0 10px;
+  color: #17649e;
+  letter-spacing: 1px;
 }
 
-.weather-container input {
-  padding: 10px;
-  border: 1px solid #cccccc;
-  border-radius: 5px;
+.weather-container > p {
+  position: relative;
+  color: #648ca7;
+  margin-bottom: 30px;
   font-size: 16px;
 }
 
+/* Search bar */
+.weather-container input {
+  position: relative;
+  width: 60%;
+  padding: 15px;
+  border: 1px solid #b5d9f0;
+  border-radius: 12px;
+  background: #edf7ff;
+  font-size: 16px;
+  outline: none;
+}
+
+.weather-container input:focus {
+  border-color: #267ac5;
+}
+
 .weather-container button {
-  padding: 10px 15px;
-  margin-left: 8px;
-  background-color: #2463a5;
-  color: white;
+  position: relative;
+  padding: 15px 22px;
+  margin-left: 10px;
   border: none;
-  border-radius: 5px;
+  border-radius: 12px;
+  background: #267ac5;
+  color: white;
+  font-size: 16px;
   cursor: pointer;
 }
 
 .weather-container button:hover {
-  background-color: #174575;
+  background: #155c99;
 }
 
+/* Weather information card */
 .weather-info {
-  margin-top: 25px;
-  padding: 20px;
-  background-color: #edf5ff;
-  border-radius: 10px;
+  position: relative;
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #d1ecff, #edf9ff);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 15px;
 }
 
+/* City name */
+.weather-info h2 {
+  grid-column: 1 / -1;
+  font-size: 26px;
+  margin: 0 0 10px;
+  color: #245a80;
+}
+
+/* Weather icon */
+.weather-info img {
+  width: 130px;
+  height: 130px;
+  justify-self: center;
+}
+
+/* Temperature */
 .weather-info h3 {
-  font-size: 40px;
-  color: #2463a5;
+  font-size: 72px;
+  font-weight: normal;
+  margin: 0;
+  color: #15558b;
+}
+
+/* Weather description */
+.weather-info p:first-of-type {
+  grid-column: 1 / -1;
+  background: transparent;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: #497c9f;
+}
+
+/* Weather detail cards */
+.weather-info p {
+  margin: 0;
+  padding: 18px 12px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  color: #325c7a;
+  text-align: center;
+}
+
+/* Change the theme based on weather condition */
+
+.weather-container.clear .weather-info {
+  background: linear-gradient(135deg, #ffe9ae, #c6eaff);
+}
+
+.weather-container.clouds .weather-info {
+  background: linear-gradient(135deg, #d5e0ed, #f0f4f8);
+}
+
+.weather-container.rain .weather-info,
+.weather-container.drizzle .weather-info {
+  background: linear-gradient(135deg, #9fb8d5, #dbe9f6);
+}
+
+.weather-container.thunderstorm .weather-info {
+  background: linear-gradient(135deg, #94a3c0, #d0d8ed);
+}
+
+.weather-container.snow .weather-info {
+  background: linear-gradient(135deg, #e1f5ff, #ffffff);
+}
+
+/* Mobile screen */
+@media (max-width: 600px) {
+  .weather-container {
+    padding: 25px 18px;
+  }
+
+  .weather-container h1 {
+    font-size: 34px;
+  }
+
+  .weather-container input {
+    width: 100%;
+  }
+
+  .weather-container button {
+    width: 100%;
+    margin: 12px 0 0;
+  }
+
+  .weather-info {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .weather-info h3 {
+    font-size: 48px;
+  }
+
+  .weather-info img {
+    width: 100px;
+    height: 100px;
+  }
 }
